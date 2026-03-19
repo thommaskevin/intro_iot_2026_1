@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introdução à Internet das Coisas | Prof. Dr. Thommas K. S. Flores</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0f1a;
+            --card-bg: rgba(30, 41, 59, 0.4);
+            --accent-color: #38bdf8;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --sidebar-bg: rgba(15, 23, 42, 0.8);
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(129, 140, 248, 0.08) 0%, transparent 50%);
+            color: var(--text-primary);
+            padding: 40px 20px 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Social Sidebar --- */
+        .sidebar {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: var(--sidebar-bg);
+            padding: 12px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            z-index: 100;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .sidebar a {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            color: var(--accent-color);
+            background: rgba(56, 189, 248, 0.1);
+            transform: scale(1.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .uni-tag {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 600;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Profile Box (Moved to Top) --- */
+        .author-box {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 25px 40px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--accent-color);
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.15);
+            margin-bottom: 30px;
+        }
+
+        .author-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .author-info {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .author-email {
+            margin-top: 12px;
+            display: inline-block;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .author-email:hover {
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+        }
+
+        /* --- Course Info Section --- */
+        .course-details {
+            max-width: 1000px;
+            margin: 0 auto 50px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 35px;
+            backdrop-filter: blur(12px);
+        }
+
+        .course-details h2 {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .course-details h3 {
+            font-size: 1.1rem;
+            color: #e2e8f0;
+            margin: 20px 0 10px;
+        }
+
+        .course-details ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .course-details li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .course-details li::before {
+            content: "•";
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2rem;
+            top: -2px;
+        }
+
+        /* Nested lists styling */
+        .course-details ul ul {
+            margin-top: 10px;
+            margin-left: 15px;
+        }
+
+        .course-details ul ul li::before {
+            content: "◦";
+            font-size: 1rem;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* --- Search and Cards --- */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            width: 100%;
+        }
+
+        #searchBar {
+            width: 100%;
+            padding: 16px 25px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: white;
+            outline: none;
+            font-size: 1rem;
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+        }
+
+        #searchBar:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            color: inherit;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            background: rgba(30, 41, 59, 0.7);
+        }
+
+        .card-number {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .card-links {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .card-links a {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .card-links a:hover {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+           ========================================== */
+        @media (max-width: 960px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                position: static;
+                flex-direction: row;
+                justify-content: center;
+                transform: none;
+                margin: 0 auto 30px;
+                width: 100%;
+                max-width: 400px;
+                flex-wrap: wrap;
+                border-radius: 20px;
+            }
+            header h1 { font-size: 2.8rem; }
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 20px 15px; }
+            header h1 { font-size: 2.2rem; letter-spacing: -1px; }
+            .course-details { padding: 25px 20px; }
+            .container { grid-template-columns: 1fr; gap: 15px; }
+            .sidebar a { width: 35px; height: 35px; font-size: 1rem; }
+            .author-box { padding: 20px; border-radius: 12px; }
+            .author-name { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <a href="https://github.com/thommaskevin" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+    <a href="https://www.linkedin.com/in/thommas-kevin-ab9810166/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://medium.com/@thommaskevin" target="_blank" title="Medium"><i class="fab fa-medium-m"></i></a>
+    <a href="https://www.youtube.com/channel/UC7uazGXaMIE6MNkHg4ll9oA" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="https://scholar.google.com/citations?user=MqWV8JIAAAAJ&hl=pt-PT&authuser=2" target="_blank" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+    <a href="http://lattes.cnpq.br/0630479458408181" target="_blank" title="Lattes CV"><i class="far fa-file-alt"></i></a>
+    <a href="https://conect2ai.dca.ufrn.br/" target="_blank" title="Conecta.ai"><i class="fas fa-network-wired"></i></a>
+</div>
+
+<header>
+    <span class="uni-tag">UFRN | CERES | DCT</span>
+    <h1>Introdução à Internet das Coisas</h1>
+    
+    <div class="author-box">
+        <div class="author-name">Prof. Dr. Thommas K. S. Flores</div>
+        <div class="author-info">
+            Universidade Federal do Rio Grande do Norte (UFRN)<br>
+            Centro de Ensino Superior do Seridó (CERES)<br>
+            Departamento de Computação e Tecnologia (DCT)
+        </div>
+        <a href="mailto:thommas.flores@ufrn.br" class="author-email">
+            <i class="far fa-envelope"></i> thommas.flores@ufrn.br
+        </a>
+    </div>
+</header>
+
+<section class="course-details">
+    <div class="two-columns">
+        <div>
+            <h2>Objetivos</h2>
+            
+            <h3>Objetivos Gerais</h3>
+            <ul>
+                <li>Proporcionar uma introdução ao conceito de IoT;</li>
+                <li>Apresentar o desenvolvimento histórico, as principais plataformas, os dispositivos e as tecnologias associadas a IoT.</li>
+            </ul>
+
+            <h3>Objetivos Específicos</h3>
+            <ul>
+                <li>Compreender os sistemas e protocolos de comunicação usados no IoT;</li>
+                <li>Compreender as principais arquiteturas usadas na IoT;</li>
+                <li>Apresentar e analisar casos de usos de sistemas IoT;</li>
+                <li>Apresentar e discutir aspectos de segurança, privacidade, ética e perspectivas futuras relacionadas a IoT.</li>
+            </ul>
+        </div>
+        
+        <div>
+            <h2>Conteúdo</h2>
+            <ul>
+                <li>Visão geral e conceito de Internet das Coisas.</li>
+                <li>Histórico, origem e taxonomia.</li>
+                <li>Fundamentos e definições.</li>
+                <li>Dispositivos e tecnologias.</li>
+                <li>Integração de tecnologias.</li>
+                <li>Sistemas operacionais e protocolos de comunicação.</li>
+                <li>Arquiteturas dos sistemas IoT.</li>
+                <li>Plataformas e ambientes de desenvolvimento.</li>
+                <li>Casos de uso, cenários e aplicações.</li>
+                <li>Ética, privacidade e segurança.</li>
+                <li>Aspectos positivos e negativos.</li>
+                <li>Perspectivas futuras e desafios.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="search-container">
+    <input type="text" id="searchBar" placeholder="Pesquisar tópico da aula..." onkeyup="filterCards()">
+</div>
+
+<div class="container" id="cardContainer">
+    </div>
+
+<script>
+    // As chaves "slideUrl" e "videoUrl" devem ser substituídas pelos links reais dos seus materiais
+    const aulas = [
+        { 
+            id: "Aula 01", 
+            name: "Apresentação da Disciplina e Visão Geral de IoT", 
+            desc: "Apresentação do plano de curso e avaliações. Conceito de IoT segundo ITU-T, IEEE e Gartner. O papel da IoT na transformação digital e impacto.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 02", 
+            name: "Histórico e Origem da IoT", 
+            desc: "Evolução de M2M ao IoT. Kevin Ashton (1999). Marcos históricos: RFID, WSN, IPv6. Cronologia: ARPANET → Internet → Web → IoT.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 03", 
+            name: "Taxonomia, Fundamentos e Definições", 
+            desc: "Taxonomia de IoT: coisas, objetos inteligentes. Características: heterogeneidade, escalabilidade, conectividade. IoT vs M2M vs CPS.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 04", 
+            name: "Dispositivos e Hardware IoT", 
+            desc: "Microcontroladores vs microprocessadores. Arduino, ESP8266/ESP32, Raspberry Pi. SoC e FPGA. Critérios de seleção de hardware.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 05", 
+            name: "Sensores, Atuadores e Transdutores", 
+            desc: "Tipos de sensores (temperatura, umidade, pressão, etc.) e atuadores (relés, motores). Conversão ADC/DAC. Comunicação: I2C, SPI, UART.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 06", 
+            name: "Tecnologias de Conectividade sem Fio", 
+            desc: "Wi-Fi, Bluetooth e BLE. Zigbee, Z-Wave. Redes LPWAN: LoRa/LoRaWAN, Sigfox, NB-IoT e LTE-M. Comparativos de alcance e consumo.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 07", 
+            name: "Protocolos de Comunicação IoT - Parte 1", 
+            desc: "Modelo de camadas IoT vs OSI. Protocolo MQTT (arquitetura pub/sub, broker, QoS). Protocolo CoAP. Comparativo MQTT vs CoAP.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 08", 
+            name: "Protocolos de Comunicação IoT - Parte 2", 
+            desc: "HTTP/REST para IoT (JSON/XML). AMQP, XMPP, WebSocket. 6LoWPAN e RPL. Estudo comparativo de protocolos por uso.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 09", 
+            name: "Sistemas Operacionais para IoT", 
+            desc: "Conceitos de RTOS. FreeRTOS, Zephyr OS, Contiki-NG, TinyOS, Linux embarcado. Critérios de seleção de sistemas operacionais para IoT.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 10", 
+            name: "Integração de Tecnologias e Middleware", 
+            desc: "Integração horizontal/vertical. Middleware para IoT. Padrão FIWARE, APIs RESTful e GraphQL. Message brokers como RabbitMQ e Kafka.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 11", 
+            name: "Arquiteturas de Sistemas IoT - Visão Geral", 
+            desc: "Arquiteturas de 3 e 5 camadas. IoT Reference Architecture (IoT-RA). Arquitetura SOA para IoT e Design Patterns.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 12", 
+            name: "Edge, Fog e Cloud Computing para IoT", 
+            desc: "Cloud Computing. Fog Computing como nó intermediário. Edge Computing (processamento no dispositivo). Comparativo de latência e autonomia.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 13", 
+            name: "Plataformas IoT Comerciais", 
+            desc: "AWS IoT Core, Azure IoT Hub, Google Cloud IoT, IBM Watson. Critérios: custo, SLA, conformidade e integração com ML/Analytics.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 14", 
+            name: "Plataformas IoT Open Source e Maker", 
+            desc: "ThingSpeak, Blynk, Node-RED, Home Assistant, OpenHAB, Arduino IoT Cloud e Adafruit IO. Comparativo de funcionalidades e custos.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 15", 
+            name: "Prática: Node-RED e MQTT", 
+            desc: "Instalação do Node-RED. Construção de fluxos. Conexão com broker MQTT público. Criação de dashboards com injeção de dados.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 16", 
+            name: "Prática: Simulação de Dispositivos IoT", 
+            desc: "Introdução ao simulador Wokwi e Tinkercad. Programação de sensores e publicação MQTT simulada. Leitura de dados no Node-RED.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 17", 
+            name: "Casos de Uso: Smart Home e Smart Cities", 
+            desc: "Automação residencial (Matter/Thread). Iluminação inteligente, gestão de tráfego, estacionamento e resíduos em Smart Cities.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 18", 
+            name: "Casos de Uso: IIoT, Saúde e Agro", 
+            desc: "Indústria 4.0, manutenção preditiva e OPC-UA. Wearables e telemetria na saúde. Sensoriamento de solo, drones no Agro e logística.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 19", 
+            name: "Segurança em IoT - Fundamentos e Ameaças", 
+            desc: "Superfície de ataque. Principais ameaças: botnets (Mirai), DDoS, man-in-the-middle. OWASP IoT Top 10 e vulnerabilidades comuns.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 20", 
+            name: "Segurança em IoT - Mecanismos de Proteção", 
+            desc: "Autenticação (X.509, TLS) e Autorização. Criptografia (AES, ChaCha20). Protocolos seguros, Secure Boot, atualizações OTA e NIST.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 21", 
+            name: "Privacidade e Proteção de Dados em IoT", 
+            desc: "Aplicação da LGPD e GDPR. Privacy by Design. Anonimização de dados gerados por dispositivos IoT e consentimento informado.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 22", 
+            name: "Ética em IoT", 
+            desc: "Implicações da vigilância contínua, viés algorítmico, responsabilidade em falhas e governança de dados. Dilemas éticos em espaços públicos.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 23", 
+            name: "Aspectos Positivos, Negativos e Sustentabilidade", 
+            desc: "Benefícios vs Riscos (dependência, exclusão digital). Impacto ambiental, e-waste, consumo de data centers e iniciativas de Green IoT.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 24", 
+            name: "Perspectivas Futuras e Desafios da IoT", 
+            desc: "IoT e 5G/6G, Digital Twins, AIoT (TinyML) e Blockchain. Metaverso Industrial. Desafios de padronização, interoperabilidade e energia.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 25", 
+            name: "Apresentações de Trabalhos Práticos - Parte 1", 
+            desc: "Apresentação e avaliação dos projetos finais (Trabalho Prático 3) desenvolvidos pela primeira metade da turma. Feedback imediato.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 26", 
+            name: "Apresentações de Trabalhos Práticos - Parte 2", 
+            desc: "Apresentação dos projetos finais (Trabalho Prático 3) da segunda metade da turma. Consolidação dos resultados e lições aprendidas.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 27", 
+            name: "Revisão Geral e Preparação para Avaliação 3", 
+            desc: "Revisão integrativa de segurança, privacidade, ética e perspectivas. Discussão de questões modelo e orientações finais.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        },
+        { 
+            id: "Aula 28", 
+            name: "Feedback, Encerramento e Perspectivas Profissionais", 
+            desc: "Devolução da Avaliação 3. Panorama do mercado de trabalho em IoT, certificações relevantes, recursos de aprendizado e encerramento.",
+            slideUrl: "#", 
+            videoUrl: "#" 
+        }
+    ];
+
+    const container = document.getElementById('cardContainer');
+
+    function displayCards(data) {
+        container.innerHTML = "";
+        data.forEach(aula => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div>
+                    <div class="card-number">${aula.id}</div>
+                    <div class="card-title">${aula.name}</div>
+                    <div class="card-desc">${aula.desc}</div>
+                </div>
+                <div class="card-links">
+                    <a href="${aula.slideUrl}" target="_blank" title="Acessar Slides">
+                        <i class="far fa-file-pdf"></i> Slides
+                    </a>
+                    <a href="${aula.videoUrl}" target="_blank" title="Assistir Videoaula">
+                        <i class="fas fa-play-circle"></i> Vídeo
+                    </a>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function filterCards() {
+        const query = document.getElementById('searchBar').value.toLowerCase();
+        const filtered = aulas.filter(a => 
+            a.name.toLowerCase().includes(query) || 
+            a.desc.toLowerCase().includes(query)
+        );
+        displayCards(filtered);
+    }
+
+    // Inicializa a exibição
+    displayCards(aulas);
+</script>
+
+</body>
+</html>
